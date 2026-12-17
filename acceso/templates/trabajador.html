@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Trabajador</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ffe4ec, #ffc1d6);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(214, 51, 132, 0.2);
+            text-align: center;
+            width: 320px;
+        }
+
+        h1 {
+            color: #d63384;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ff4da6, #d63384);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #d63384, #ff4da6);
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.4);
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Bienvenido Trabajador</h1>
+    <a href="{% url 'postres' %}"><button class="btn">Registrar Venta</button></a>
+    <a href="{% url 'proveedores' %}"> <button class="btn">Ver Proveedores</button></a>
+    <a href="{% url 'inventario' %}"><button class="btn">Ver Inventario</button></a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Pedidos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 80%;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #d63384;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        th {
+            background: #ff4d88;
+            color: white;
+            padding: 12px;
+            text-align: center;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #f2f2f2;
+        }
+
+        tr:nth-child(even) {
+            background-color: #ffe6f0;
+        }
+
+        tr:hover {
+            background-color: #ffd6e7;
+            transition: 0.3s;
+        }
+
+        .total {
+            font-weight: bold;
+            color: #c2185b;
+        }
+
+        .icon {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Mis pedidos</h2>
+
+        <table>
+            <tr>
+                <th>Cliente</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Entrega</th>
+                <th>Horario</th>
+                <th>Precio</th>
+                <th>Total</th>
+            </tr>
+
+            {% for p in pedidos %}
+            <tr>
+                <td>{{ p.nombre_cliente }}</td>
+                <td>{{ p.producto }}</td>
+                <td>{{ p.cantidad }}</td>
+                <td>{{p.entrega}}</td>
+                <td>{{p.horario}}</td>
+                <td>${{ p.precio }}</td>
+                <td class="total">${{ p.total }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</body>
+</html>

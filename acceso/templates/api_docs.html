@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dulce Pecado - Explorador Web Service Multibase</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ffe4ec, #ffc1d6);
+            padding: 24px;
+            color: #333;
+        }
+        .wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(214, 51, 132, 0.16);
+        }
+        h1, h2 { color: #d63384; margin-top: 0; }
+        .engines {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+        }
+        .engine-box {
+            border: 1px solid #f7c6da;
+            border-radius: 14px;
+            padding: 14px;
+            background: #fff8fb;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+        .ok { background: #198754; }
+        .err { background: #dc3545; }
+        .pg { background: #336791; }
+        .mongo { background: #13aa52; }
+        .redis { background: #d82c20; }
+        .grid-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        select, input, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #f2b4cd;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+        textarea {
+            font-family: Consolas, monospace;
+            min-height: 140px;
+        }
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 14px 0;
+        }
+        button {
+            border: none;
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ff4da6, #d63384);
+        }
+        button.sec { background: #6c757d; }
+        button.del { background: #c9184a; }
+        pre {
+            background: #1e1e2e;
+            color: #f8f8f2;
+            padding: 16px;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #f5d0df;
+            text-align: left;
+        }
+        th { background: #d63384; color: white; }
+        .top-links { margin-bottom: 14px; }
+        .top-links a {
+            color: #d63384;
+            font-weight: bold;
+            text-decoration: none;
+            margin-right: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="top-links">
+        <a href="{% url 'inicio' %}">← Volver al inicio</a>
+        <a href="/api/" target="_blank">Ver JSON /api/</a>
+        <a href="/api/health/" target="_blank">Ver JSON /api/health/</a>
+    </div>
+
+    <div class="card">
+        <h1>Dulce Pecado — Web Service Multibase de Datos</h1>
+        <p>API REST con métodos <strong>GET</strong>, <strong>POST</strong>, <strong>PATCH</strong> y <strong>DELETE (borrado lógico)</strong> conectada simultáneamente a <strong>PostgreSQL</strong> (Relacional), <strong>MongoDB</strong> (NoSQL Documental) y <strong>Redis</strong> (Clave-Valor).</p>
+        <div id="engines" class="engines">Cargando estado de los motores...</div>
+    </div>
+
+    <div class="card">
+        <h2>Recursos disponibles (7 recursos en 3 motores)</h2>
+        <table>
+            <tr>
+                <th>Recurso</th>
+                <th>Endpoint</th>
+                <th>Motor</th>
+                <th>Tipo</th>
+                <th>Métodos</th>
+            </tr>
+            <tr><td>Proveedores</td><td><code>/api/proveedores/</code></td><td><span class="badge pg">PostgreSQL</span></td><td>Relacional</td><td>GET, POST, PATCH, DELETE (lógico)</td></tr>
+            <tr><td>Inventario</td><td><code>/api/inventario/</code></td><td><span class="badge pg">PostgreSQL</span></td><td>Relacional</td><td>GET, POST, PATCH, DELETE (lógico)</td></tr>
+            <tr><td>Ventas</td><td><code>/api/ventas/</code></td><td><span class="badge pg">PostgreSQL</span></td><td>Relacional</td><td>GET, POST, PATCH, DELETE (lógico)</td></tr>
+            <tr><td>Postres</td><td><code>/api/postres/</code></td><td><span class="badge mongo">MongoDB</span></td><td>NoSQL Documental</td><td>GET, POST, PATCH, DELETE (lógico)</td></tr>
+            <tr><td>Reseñas</td><td><code>/api/resenas/</code></td><td><span class="badge mongo">MongoDB</span></td><td>NoSQL Documental</td><td>GET, POST, PATCH, DELETE (lógico)</td></tr>
+            <tr><td>Promociones</td><td><code>/api/promociones/</code></td><td><span class="badge redis">Redis</span></td><td>Clave-Valor</td><td>GET, POST, PATCH, DELETE (lógico)</td></tr>
+            <tr><td>Carritos</td><td><code>/api/carritos/</code></td><td><span class="badge redis">Redis</span></td><td>Clave-Valor</td><td>GET, POST, PATCH, DELETE (lógico)</td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Probador interactivo de Web Service</h2>
+        <div class="grid-controls">
+            <div>
+                <label>Recurso</label>
+                <select id="resource" onchange="loadTemplate()">
+                    <option value="proveedores">proveedores (PostgreSQL)</option>
+                    <option value="inventario">inventario (PostgreSQL)</option>
+                    <option value="ventas">ventas (PostgreSQL)</option>
+                    <option value="postres">postres (MongoDB)</option>
+                    <option value="resenas">resenas (MongoDB)</option>
+                    <option value="promociones">promociones (Redis)</option>
+                    <option value="carritos">carritos (Redis)</option>
+                </select>
+            </div>
+            <div>
+                <label>Método HTTP</label>
+                <select id="method">
+                    <option value="GET">GET</option>
+                    <option value="POST">POST</option>
+                    <option value="PATCH">PATCH</option>
+                    <option value="DELETE">DELETE (Borrado lógico)</option>
+                </select>
+            </div>
+            <div>
+                <label>ID (requerido para PATCH, DELETE o GET detalle)</label>
+                <input id="itemId" placeholder="Ej. 1 o ObjectId de Mongo">
+            </div>
+            <div style="display:flex;align-items:flex-end;">
+                <label style="display:flex;align-items:center;gap:6px;white-space:nowrap;">
+                    <input type="checkbox" id="includeDeleted" style="width:auto;"> Incluir eliminados
+                </label>
+            </div>
+        </div>
+
+        <label>Cuerpo JSON (para POST o PATCH)</label>
+        <textarea id="payload"></textarea>
+
+        <div class="btn-row">
+            <button onclick="sendRequest()">Ejecutar Petición</button>
+            <button class="sec" onclick="loadTemplate()">Cargar ejemplo JSON</button>
+        </div>
+
+        <h3>Respuesta (<span id="statusLabel">—</span>)</h3>
+        <pre id="output">Ejecuta una petición para ver la respuesta JSON...</pre>
+    </div>
+</div>
+
+<script>
+const EXAMPLES = {
+    proveedores: {
+        nombre: "Chocolates Finos MX",
+        producto: "Cacao amargo 70%",
+        telefono: "5512345678",
+        correo: "contacto@chocolatesmx.com"
+    },
+    inventario: {
+        producto: "Harina de almendra",
+        proveedor_id: 1,
+        area: "Cocina",
+        cantidad: 25,
+        unidad: "kg"
+    },
+    ventas: {
+        nombre_cliente: "Sofía Martínez",
+        producto: "Pastel de chocolate",
+        cantidad: 2,
+        precio: 320.0,
+        fecha_entrega: "2026-12-20",
+        hora_entrega: "15:30",
+        estado: "confirmado"
+    },
+    postres: {
+        nombre: "Cheesecake de Frutos Rojos",
+        categoria: "Cheesecakes",
+        precio: 295.0,
+        descripcion: "Base crujiente con coulis artesanal de frambuesa",
+        ingredientes: ["Queso crema", "Frambuesa", "Zarzamora", "Galleta"],
+        etiquetas: ["frio", "favorito"],
+        disponible: true
+    },
+    resenas: {
+        cliente: "Carlos López",
+        postre_nombre: "Cheesecake de Frutos Rojos",
+        calificacion: 5,
+        comentario: "Excelente sabor y presentación impecable",
+        etiquetas: ["recomendado", "dulce"]
+    },
+    promociones: {
+        codigo: "DULCE20",
+        titulo: "20% de descuento navideño",
+        descuento_porcentaje: 20,
+        aplica_a: "Pasteles completos",
+        vigente_hasta: "2026-12-31",
+        usos_restantes: 50
+    },
+    carritos: {
+        cliente: "Ana Gómez",
+        items: [
+            { producto: "Cupcakes red velvet", cantidad: 6, precio_unitario: 45.0 }
+        ],
+        codigo_promocion: "DULCE20",
+        notas: "Sin nuez, por favor"
+    }
+};
+
+function loadTemplate() {
+    const res = document.getElementById('resource').value;
+    document.getElementById('payload').value = JSON.stringify(EXAMPLES[res], null, 2);
+}
+
+async function checkHealth() {
+    const box = document.getElementById('engines');
+    try {
+        const res = await fetch('/api/health/');
+        const data = await res.json();
+        const entries = Object.entries(data.motores || {});
+        box.innerHTML = entries.map(([key, info]) => `
+            <div class="engine-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong>${info.motor || key}</strong>
+                    <span class="badge ${info.conectado ? 'ok' : 'err'}">${info.conectado ? 'CONECTADO' : 'ERROR'}</span>
+                </div>
+                <div style="font-size:12px;margin-top:8px;color:#555;">
+                    ${info.detalle || info.error || ''}
+                </div>
+            </div>
+        `).join('');
+    } catch (err) {
+        box.innerHTML = `<div class="engine-box">Error consultando /api/health/: ${err}</div>`;
+    }
+}
+
+async function sendRequest() {
+    const resource = document.getElementById('resource').value;
+    const method = document.getElementById('method').value;
+    const id = document.getElementById('itemId').value.trim();
+    const includeDeleted = document.getElementById('includeDeleted').checked;
+    const out = document.getElementById('output');
+    const statusLabel = document.getElementById('statusLabel');
+
+    let url = `/api/${resource}/`;
+    if (id) url += `${encodeURIComponent(id)}/`;
+    if (method === 'GET' && includeDeleted) url += '?incluir_eliminados=true';
+
+    const opts = { method, headers: {} };
+    if (method === 'POST' || method === 'PATCH') {
+        opts.headers['Content-Type'] = 'application/json';
+        opts.body = document.getElementById('payload').value;
+    }
+
+    try {
+        const res = await fetch(url, opts);
+        statusLabel.textContent = `${res.status} ${res.statusText} — ${method} ${url}`;
+        const text = await res.text();
+        try {
+            out.textContent = JSON.stringify(JSON.parse(text), null, 2);
+        } catch {
+            out.textContent = text;
+        }
+    } catch (err) {
+        statusLabel.textContent = 'ERROR DE RED';
+        out.textContent = String(err);
+    }
+}
+
+loadTemplate();
+checkHealth();
+</script>
+</body>
+</html>

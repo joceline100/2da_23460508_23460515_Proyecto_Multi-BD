@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Proveedores</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ffe4ec, #ffc1d6);
+            padding: 30px;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #d63384;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(214, 51, 132, 0.2);
+        }
+        form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        input {
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #ffc1d6;
+            font-size: 14px;
+            outline: none;
+        }
+        input:focus {
+            border-color: #d63384;
+            box-shadow: 0 0 5px rgba(214, 51, 132, 0.3);
+        }
+        .btn {
+            grid-column: span 2;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ff4da6, #d63384);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.4);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        th {
+            background: #d63384;
+            color: white;
+            padding: 12px;
+        }
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #f8c6da;
+        }
+        tr:hover { background-color: #ffe4ec; }
+        .btn-delete {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            background: #ff4d6d;
+            color: white;
+            cursor: pointer;
+        }
+        .btn-delete:hover { background: #c9184a; }
+        hr {
+            border: none;
+            height: 2px;
+            background: #ffc1d6;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Proveedores</h1>
+    <h2>Registrar proveedor</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="nombre" placeholder="Nombre del proveedor" required>
+        <input type="text" name="producto" placeholder="Producto que surte" required>
+        <input type="text" name="telefono" placeholder="Teléfono" required>
+        <input type="email" name="correo" placeholder="Correo electrónico" required>
+        <button type="submit" class="btn">Guardar</button>
+    </form>
+
+    <hr>
+    <h2>Proveedores activos</h2>
+
+    <table>
+        <tr>
+            <th>Nombre</th>
+            <th>Producto</th>
+            <th>Teléfono</th>
+            <th>Correo</th>
+            <th>Acción</th>
+        </tr>
+        {% for p in proveedores %}
+        <tr>
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.producto }}</td>
+            <td>{{ p.telefono }}</td>
+            <td>{{ p.correo }}</td>
+            <td>
+                <a href="{% url 'eliminar_proveedor' p.id %}">
+                    <button class="btn-delete">Eliminar</button>
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+</html>

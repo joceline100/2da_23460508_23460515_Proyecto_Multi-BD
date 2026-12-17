@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Hacer Pedido</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ffe4ec, #ffc1d6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(214, 51, 132, 0.2);
+            width: 350px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #d63384;
+            margin-bottom: 20px;
+        }
+
+        .icon {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ffc1d6;
+            border-radius: 12px;
+            outline: none;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #d63384;
+            box-shadow: 0 0 5px rgba(214, 51, 132, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: linear-gradient(135deg, #ff4da6, #d63384);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Hacer Pedido</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="nombre_cliente" placeholder="Tu nombre" required>
+            <input type="text" name="producto" placeholder="Producto" required>
+            <input type="number" name="cantidad" placeholder="Cantidad" required>
+            <input type="date" name="fecha_de_entrega" required>
+            <input type="time" name="hora_de_entrega" required>
+            <input type="number" step="0.01" name="precio" placeholder="Precio" autocomplete="on">
+
+            <button type="submit">Guardar Pedido</button>
+        </form>
+    </div>
+
+</body>
+</html>
