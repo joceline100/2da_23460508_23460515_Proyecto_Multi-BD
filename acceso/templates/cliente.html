@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cliente</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e8c0d9, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 300px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        a {
+            display: block;
+            text-decoration: none;
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-pedido {
+            background: #f5addb;
+            color: white;
+        }
+
+        .btn-pedido:hover {
+            background: #f5bad8;
+        }
+
+        .btn-ver {
+            background: #f85bae;
+            color: white;
+        }
+
+        .btn-ver:hover {
+            background: #eaa8a6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2> Cliente</h2>
+
+        <a href="{% url 'pedido' %}" class="btn-pedido"> Hacer pedido</a>
+        <a href="{% url 'mis_pedidos' %}" class="btn-ver">Ver mis pedidos</a>
+    </div>
+
+</body>
+</html>

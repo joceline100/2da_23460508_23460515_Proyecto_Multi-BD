@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dulce Pecado</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 50px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 320px;
+        }
+
+        h1 {
+            color: #d63384;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: block;
+            width: 90%;
+            margin: 15px 0;
+            padding: 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .cliente {
+            background: #ff4d88;
+        }
+
+        .cliente:hover {
+            background: #e6005c;
+        }
+
+        .trabajador {
+            background: #ff85a2;
+        }
+
+        .trabajador:hover {
+            background: #ff5c8a;
+        }
+
+        .api {
+            background: #7b2cbf;
+        }
+
+        .api:hover {
+            background: #5a189a;
+        }
+
+        .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Dulce Pecado</h1>
+        <div class="subtitle">Selecciona tu rol</div>
+
+        <a href="{% url 'cliente_inicio' %}" class="btn cliente">Cliente</a>
+        <a href="{% url 'trabajador_panel' %}" class="btn trabajador">Trabajador</a>
+        <a href="{% url 'api_docs' %}" class="btn api">Web Service Multibase (API)</a>
+    </div>
+
+</body>
+</html>

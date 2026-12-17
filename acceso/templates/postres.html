@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dulce Pecado</title>
+    <style>
+        table {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 10px;
+}
+
+tr:hover {
+    background: #ffe3ef;
+}
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ffe4ec, #ffc1d6);
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #d63384;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #d63384;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(214, 51, 132, 0.2);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        input, select {
+            padding: 12px;
+            margin: 10px;
+            border-radius: 12px;
+            border: 1px solid #ffc1d6;
+            width: 80%;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #d63384;
+            box-shadow: 0 0 5px rgba(214, 51, 132, 0.3);
+        }
+
+        button {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #ff4da6, #d63384);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.4);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        th {
+            background: #d63384;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #f8c6da;
+        }
+
+        tr:hover {
+            background-color: #ffe4ec;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🍰 Dulce Pecado 🍰</h1>
+
+<div class="container">
+
+    <h2>Nueva Venta</h2>
+
+    <form method="POST" action="/guardar/">
+        {% csrf_token %}
+        <input type="text" name="nombre_cliente" placeholder="Cliente" required>
+
+        <select name="producto" required>
+            <option value="">Selecciona un postre</option>
+            <option>Pastel de chocolate</option>
+            <option>Cheesecake</option>
+            <option>Gelatina</option>
+            <option>Cupcakes</option>
+            <option>Brownies</option>
+        </select>
+
+        <input type="number" name="cantidad" placeholder="Cantidad" required>
+        <input type="date" name="fecha de Entrega" placeholder="Fecha de Entrega" required>
+        <input type="time" name="hora de entrega" placeholder="Hora de Entrega" required>
+        <input type="number" step="0.01" name="precio" placeholder="Precio" autocomplete="cc-name">
+
+        <button type="submit">Guardar</button>
+    </form>
+
+</div>
+
+<div class="container">
+
+    <h2>Ventas realizadas</h2>
+
+<table style="width:100%; border-collapse: collapse; margin-top:20px;">
+
+    <tr style="background:#f85bae; color:white;">
+        <th>Cliente</th>
+        <th>Producto</th>
+        <th>Fecha</th>
+        <th>Hora</th>
+        <th>Precio</th>
+        <th>Total</th>
+    </tr>
+
+    {% for v in ventas %}
+    <tr style="text-align:center; border-bottom:1px solid #ddd;">
+        <td>{{ v.nombre_cliente }}</td>
+        <td>{{ v.producto }}</td>
+        <td>{{ v.fechaEntrega }}</td>
+        <td>{{ v.horaEntrega }}</td>
+        <td>${{ v.precio }}</td>
+        <td>${{ v.total }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
